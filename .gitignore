@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-artifact/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+*.log
+# Notes, photos et essais : gardés en local
+docs/
+materials/
+output/
+.claude/
+src/assets/illustrations/*.png
+src/assets/illustrations/*.webp

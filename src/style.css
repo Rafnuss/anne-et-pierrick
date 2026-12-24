@@ -1,0 +1,235 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap");
+
+:root {
+  --brick: #953e2c;
+  --fir: #48533d;
+  --line: #d9d8c9;
+  --muted: #64675a;
+  --paper: #f7f4ec;
+  --header: 72px;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  line-height: 1.6;
+  color: #393e32;
+  background: var(--paper);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--brick);
+  text-underline-offset: 4px;
+}
+a:focus-visible {
+  outline: 2px solid var(--brick);
+  outline-offset: 4px;
+}
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: clamp(20px, 5vw, 90px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.site-name {
+  font:
+    500 36px "Caveat",
+    cursive;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-name span {
+  font-size: 0.75em;
+}
+.story-nav {
+  display: flex;
+  gap: clamp(12px, 2.4vw, 32px);
+}
+.story-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fir);
+  text-decoration: none;
+  border-block: 2px solid transparent;
+}
+.story-nav a:hover,
+.story-nav a[aria-current] {
+  color: var(--brick);
+  border-bottom-color: currentColor;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  max-width: 1320px;
+  min-height: calc(100svh - var(--header));
+  margin-inline: auto;
+  padding: clamp(32px, 6vh, 72px) clamp(20px, 5vw, 90px);
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--line);
+}
+.chapter-title {
+  font:
+    clamp(42px, 5.5vw, 78px)/1.02 "Libre Caslon Display",
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  color: var(--brick);
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.chapter-text {
+  max-width: 540px;
+}
+.chapter-text p {
+  margin: 0 0 12px;
+}
+.chapter-text h3 {
+  font: 600 17px/1.4 "DM Sans", sans-serif;
+  color: var(--fir);
+  margin: 28px 0 6px;
+}
+.chapter-text .wedding-date {
+  font:
+    500 clamp(26px, 2.6vw, 34px)/1.25 "Caveat",
+    cursive;
+  color: var(--fir);
+  margin-bottom: 18px;
+}
+
+/* Follows the reader through chapters longer than the screen. */
+.chapter-drawing {
+  margin: 0;
+  /* The drawings have a white background: multiply turns it into the page colour. */
+  mix-blend-mode: multiply;
+  position: sticky;
+  top: calc(var(--header) + 24px);
+  align-self: start;
+}
+.chapter-drawing img {
+  display: block;
+  width: 100%;
+  height: calc(100svh - var(--header) - 48px);
+  max-height: 780px;
+  object-fit: contain;
+}
+
+.chapter-text .places h3 {
+  margin: 0;
+}
+.map-stage {
+  height: clamp(260px, 38svh, 380px);
+  margin-top: 16px;
+}
+
+/* The map loads late: keep its place so links to later chapters land right. */
+.map-stage.is-static {
+  height: auto;
+  aspect-ratio: 1176 / 768;
+}
+
+.schedule li {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 84px;
+  border-top: 1px solid var(--line);
+}
+.schedule-time {
+  flex: 0 0 90px;
+  font:
+    30px "Caveat",
+    cursive;
+  color: var(--brick);
+}
+.chapter-text .schedule :is(h3, p) {
+  margin: 0;
+}
+
+.helpers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px 24px;
+}
+.helpers li {
+  display: grid;
+  justify-items: start;
+}
+.helpers strong {
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header: 92px;
+  }
+  .masthead {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+  .site-name {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+  .story-nav {
+    width: 100%;
+    max-width: 420px;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-content: start;
+    min-height: 0;
+    padding-block: 20px 48px;
+  }
+  .chapter-drawing {
+    position: static;
+    order: -1;
+  }
+  .chapter-drawing img {
+    height: clamp(230px, 44svh, 400px);
+  }
+  .chapter-title {
+    margin-bottom: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
