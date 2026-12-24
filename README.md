@@ -1,6 +1,6 @@
 # Anne & Pierrick
 
-Site du mariage d’Anne et Pierrick, le **6 mars 2027 au Noirmont (Suisse)** : https://rafnuss.github.io/anne-et-pierrick/
+Site du mariage d’Anne et Pierrick, le **6 mars 2027 au Noirmont (Suisse)** : https://raphaelnussbaumer.com/anne-et-pierrick/
 
 Vue 3, Vite et MapLibre, sur une seule page à dérouler avec un menu fixe.
 
