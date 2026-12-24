@@ -16,7 +16,8 @@ npm run dev
 - `src/content.js` : lieux, programme et contacts.
 - `src/App.vue` : textes et structure de la page.
 - `src/style.css` : présentation.
-- `src/assets/illustrations/album/` : les cinq illustrations.
+- `src/scenes.js` : calques des cinq illustrations et ordre d’apparition.
+- `src/assets/illustrations/scenes/` : les calques, sur fond transparent.
 
 `npm run build:artifact` crée une version avec une carte fixe, pour les hébergements qui bloquent la carte interactive.
 

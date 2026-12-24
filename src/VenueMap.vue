@@ -131,6 +131,7 @@ onUnmounted(() => map?.remove());
   margin: 0;
   padding: 4px 8px;
   border-radius: 4px;
+  color: #393e32;
   background: #fffaf0;
   pointer-events: none;
   text-align: center;
@@ -139,7 +140,7 @@ onUnmounted(() => map?.remove());
 .venue-pin {
   padding: 5px 8px;
   cursor: pointer;
-  background: var(--brick);
+  background: #953e2c;
   color: #fffaf1;
   border: 1px solid #fffaf1;
   border-radius: 4px;
@@ -153,7 +154,10 @@ onUnmounted(() => map?.remove());
   position: absolute;
   inset: 100% auto auto calc(50% - 4px);
   border: 4px solid transparent;
-  border-top-color: var(--brick);
+  border-top-color: #953e2c;
+}
+.venue-map :is(.maplibregl-popup-content, .maplibregl-ctrl-attrib) {
+  color: #393e32;
 }
 .venue-map .maplibregl-ctrl-group {
   background: #fffaf0;

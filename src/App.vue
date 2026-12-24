@@ -2,17 +2,16 @@
 import { defineAsyncComponent, onMounted, onUnmounted, ref } from "vue";
 import {
   accommodationUrl,
+  clUrl,
   couple,
   helpers,
   parkingUrl,
   places,
+  soleilUrl,
   wedding,
 } from "./content.js";
-import accueil from "./assets/illustrations/album/accueil.webp";
-import lieux from "./assets/illustrations/album/lieux.webp";
-import programme from "./assets/illustrations/album/programme.webp";
-import voyage from "./assets/illustrations/album/voyage.webp";
-import contact from "./assets/illustrations/album/contact.webp";
+import SceneDrawing from "./SceneDrawing.vue";
+import { scenes } from "./scenes.js";
 
 const isArtifact = import.meta.env.MODE === "artifact";
 const VenueMap = isArtifact
@@ -23,35 +22,35 @@ const chapters = [
     id: "accueil",
     nav: "Accueil",
     title: "On se marie !",
-    image: accueil,
+    layers: scenes.accueil,
     alt: "Anne et Pierrick enlacés au bas d’un chemin qui monte vers une petite église.",
   },
   {
     id: "lieux",
     nav: "Lieux",
     title: "Les lieux",
-    image: lieux,
+    layers: scenes.lieux,
     alt: "Anne et Pierrick tiennent une carte du Noirmont à Saignelégier ; Pierrick pointe la direction.",
   },
   {
     id: "programme",
     nav: "Programme",
     title: "Le programme",
-    image: programme,
+    layers: scenes.programme,
     alt: "Anne et Pierrick dansent dans une salle en bois, sous une guirlande lumineuse.",
   },
   {
     id: "voyage",
     nav: "Venir",
     title: "Venir et dormir",
-    image: voyage,
+    layers: scenes.voyage,
     alt: "Anne et Pierrick boivent un verre au bord du feu.",
   },
   {
     id: "contact",
     nav: "Contact",
     title: "Cadeau et contact",
-    image: contact,
+    layers: scenes.contact,
     alt: "Anne et Pierrick en habits de mariage, main dans la main sur un chemin.",
   },
 ];
@@ -121,7 +120,10 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
             <time :datetime="wedding.dateISO">Le {{ wedding.date }}</time
             ><br />au Noirmont, dans le Jura suisse
           </p>
-          <p>On est contents de vous accueillir pour notre mariage !</p>
+          <p>
+            Nous nous réjouissons de vous retrouver et de partager cette belle
+            journée avec vous !
+          </p>
         </template>
 
         <template v-else-if="chapter.id === 'lieux'">
@@ -154,43 +156,48 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
         <template v-else-if="chapter.id === 'voyage'">
           <h3>En train</h3>
           <p>
-            La gare du Noirmont est à quelques minutes à pied de l’église.
-            Horaires sur
+            La gare du Noirmont est à quelques minutes à pied de l’église. Vous
+            trouverez tous les horaires sur
             <a href="https://www.cff.ch" target="_blank" rel="noopener">cff.ch</a>.
           </p>
           <p>
-            Pour le vin d’honneur, des trains partent vers Saignelégier à
-            14 h 29 et 15 h 29. Après la soirée, des bus de nuit
-            retournent aux Emibois et au Noirmont à 0 h 40, 2 h et
+            Pour rejoindre le vin d’honneur, prenez le train de 14 h 29 ou de
+            15 h 29 jusqu’à Saignelégier. Et pour rentrer après la fête, des bus
+            de nuit vous ramènent aux Emibois et au Noirmont à 0 h 40, 2 h et
             2 h 45.
           </p>
 
           <h3>En voiture</h3>
           <p>
-            Le Noirmont est à environ 25 minutes de La Chaux-de-Fonds et
-            40 minutes de Delémont. Comptez ensuite 10 minutes jusqu’à la
-            halle du Marché-Concours.
+            Le Noirmont se trouve à environ 25 minutes de La Chaux-de-Fonds et à
+            40 minutes de Delémont. De l’église, il faut ensuite 10 minutes pour
+            rejoindre la halle du Marché-Concours.
           </p>
           <p>
-            Places de parc autour de l’église ou devant la
+            Au Noirmont, vous pouvez vous garer autour de l’église ou devant la
             <a :href="parkingUrl" target="_blank" rel="noopener"
               >halle polyvalente</a
-            >
-            au Noirmont, et tout autour de la halle à Saignelégier.
+            >. À Saignelégier, il y a de la place tout autour de la halle.
           </p>
 
           <h3>Où dormir</h3>
           <p>
-            Nous louons une
+            Envie de prolonger la fête tous ensemble ? Nous louons une
             <a :href="places[2].url" target="_blank" rel="noopener"
               >colonie de vacances aux Emibois</a
-            >, avec des places en dortoir. Le nombre de places est limité : si
-            ça vous intéresse, annoncez-vous rapidement. Le numéro de la personne
-            responsable sera ajouté ici dès que nous l’aurons.
+            >, avec des lits en dortoir. Les places sont limitées : si cela vous
+            tente, faites-nous signe rapidement ! Nous ajouterons bientôt ici le
+            numéro de la personne qui s’en occupe.
           </p>
           <p>
-            À Saignelégier, le Centre de Loisirs (CL) et l’Hôtel du Soleil sont à
-            2 minutes à pied de la salle. Jura Tourisme recense aussi
+            Vous préférez l’hôtel ? À Saignelégier, le
+            <a :href="clUrl" target="_blank" rel="noopener"
+              >Centre de Loisirs (CL)</a
+            >
+            et l’<a :href="soleilUrl" target="_blank" rel="noopener"
+              >Hôtel du Soleil</a
+            >
+            sont à 2 minutes à pied de la salle. Jura Tourisme propose aussi
             <a :href="accommodationUrl" target="_blank" rel="noopener"
               >d’autres logements dans la région</a
             >.
@@ -200,8 +207,9 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
         <template v-else>
           <h3>Cadeau de mariage</h3>
           <p>
-            Nous n’avons pas de liste de mariage, mais quelques sous pour nous
-            soutenir nous feront très plaisir.
+            Votre présence est déjà un beau cadeau ! Nous n’avons pas de liste
+            de mariage, mais si vous souhaitez nous offrir quelque chose, un
+            petit coup de pouce financier nous fera très plaisir.
           </p>
           <h3>Nous écrire</h3>
           <p>
@@ -211,7 +219,8 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
           <h3>Pour le jour J</h3>
           <template v-if="helpers.length">
           <p>
-            Une question, ou envie de participer à une animation ? Contactez-les !
+            Une question, ou l’envie de préparer une animation ? Ces personnes
+            se feront un plaisir de vous répondre.
           </p>
           <ul class="helpers">
             <li v-for="helper in helpers" :key="helper.name">
@@ -222,19 +231,14 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
           </ul>
           </template>
           <p v-else>
-            Une question, ou envie de participer à une animation ? Les
-            coordonnées de nos deux personnes de contact seront ajoutées ici
-            prochainement.
+            Une question, ou l’envie de préparer une animation ? Nous ajouterons
+            bientôt ici les coordonnées de nos deux personnes de contact.
           </p>
         </template>
       </div>
 
       <figure class="chapter-drawing">
-        <img
-          :src="chapter.image"
-          :alt="chapter.alt"
-          decoding="sync"
-        />
+        <SceneDrawing :layers="chapter.layers" :alt="chapter.alt" />
       </figure>
     </section>
   </main>

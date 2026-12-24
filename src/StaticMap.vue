@@ -40,6 +40,7 @@ function position([lon, lat]) {
   position: relative;
   border: 1px solid #cfc5ae;
   border-radius: 8px;
+  background: #f7f4ec;
   overflow: hidden;
 }
 .static-map img {
@@ -53,6 +54,7 @@ function position([lon, lat]) {
   right: 0;
   bottom: 0;
   padding: 1px 6px;
+  color: #393e32;
   background: #fffaf0d9;
   font-size: 13px;
 }
@@ -62,7 +64,7 @@ function position([lon, lat]) {
   padding: 4px 8px;
   border: 1px solid #fffaf1;
   border-radius: 4px;
-  background: var(--brick);
+  background: #953e2c;
   color: #fffaf1;
   font-size: 13px;
   font-weight: 600;
@@ -75,6 +77,6 @@ function position([lon, lat]) {
   top: 100%;
   left: calc(50% - 5px);
   border: 5px solid transparent;
-  border-top-color: var(--brick);
+  border-top-color: #953e2c;
 }
 </style>

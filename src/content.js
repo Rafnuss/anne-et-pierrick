@@ -14,26 +14,30 @@ export const places = [
     name: 'Église du Noirmont',
     label: 'Église',
     coordinates: [6.957459, 47.226602],
-    description: 'La cérémonie, à 13 h 30.',
+    description: 'C’est ici que nous nous dirons oui, à 13 h 30.',
     url: 'https://maps.app.goo.gl/sycGDDxU36ABHbBW6',
   },
   {
     name: 'Halle du Marché-Concours',
     label: 'Marché-Concours',
     coordinates: [6.99802, 47.253804],
-    description: 'À Saignelégier. Le vin d’honneur à 16 h, puis la soirée dès 19 h.',
+    description: 'À Saignelégier, pour trinquer dès 16 h, puis manger et danser dès 19 h.',
     url: 'https://maps.app.goo.gl/obwJSj8bjMYeRKic6',
   },
   {
     name: 'Colonie des Emibois',
     label: 'Dortoirs',
     coordinates: [6.991389, 47.226389],
-    description: 'Les places en dortoir pour la nuit.',
+    description: 'Des lits en dortoir, pour dormir tout près de la fête.',
     url: 'https://maps.app.goo.gl/MZTnTT8M8uXD1nts6',
   },
 ]
 
 export const parkingUrl = 'https://maps.app.goo.gl/LCUWmwKpP2wAboSV6'
+
+export const clUrl = 'https://jura-resort.ch/hospitality/hotel-3-etoiles/'
+
+export const soleilUrl = 'https://cafe-du-soleil.ch/restaurant-hotel/dormir'
 
 export const accommodationUrl = 'https://www.j3l.ch/fr/Z10633/hebergements'
 
