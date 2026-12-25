@@ -136,6 +136,10 @@ ol {
   top: calc(var(--header) + 24px);
   align-self: start;
 }
+/* Every other drawing sits on the left. */
+.chapter:nth-child(even) .chapter-drawing {
+  order: -1;
+}
 
 .chapter-text .places h3 {
   margin: 0;
