@@ -4,6 +4,7 @@ import {
   accommodationUrl,
   clUrl,
   couple,
+  dormContact,
   helpers,
   parkingUrl,
   places,
@@ -26,13 +27,6 @@ const chapters = [
     alt: "Anne et Pierrick enlacés au bas d’un chemin qui monte vers une petite église.",
   },
   {
-    id: "lieux",
-    nav: "Lieux",
-    title: "Les lieux",
-    layers: scenes.lieux,
-    alt: "Anne et Pierrick tiennent une carte du Noirmont à Saignelégier ; Pierrick pointe la direction.",
-  },
-  {
     id: "programme",
     nav: "Programme",
     title: "Le programme",
@@ -40,16 +34,23 @@ const chapters = [
     alt: "Anne et Pierrick dansent dans une salle en bois, sous une guirlande lumineuse.",
   },
   {
+    id: "lieux",
+    nav: "Lieux",
+    title: "Les lieux",
+    layers: scenes.lieux,
+    alt: "Anne et Pierrick tiennent une carte du Noirmont à Saignelégier ; Pierrick pointe la direction.",
+  },
+  {
     id: "voyage",
-    nav: "Venir",
-    title: "Venir et dormir",
+    nav: "Transports et hébergements",
+    title: "Hébergements et transports",
     layers: scenes.voyage,
     alt: "Anne et Pierrick boivent un verre au bord du feu.",
   },
   {
     id: "contact",
-    nav: "Contact",
-    title: "Cadeau et contact",
+    nav: "Contacts",
+    title: "Contacts et cadeau",
     layers: scenes.contact,
     alt: "Anne et Pierrick en habits de mariage, main dans la main sur un chemin.",
   },
@@ -93,7 +94,7 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
         v-for="chapter in chapters"
         :key="chapter.id"
         :href="'#' + chapter.id"
-        :aria-current="chapter.id === selected ? 'true' : undefined"
+        :aria-current="chapter.id === selected ? 'true' : undefined"
         >{{ chapter.nav }}</a
       >
     </nav>
@@ -109,7 +110,7 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
     >
       <div class="chapter-text">
         <component
-          :is="index === 0 ? 'h1' : 'h2'"
+          :is="index === 0 ? 'h1' : 'h2'"
           :id="chapter.id + '-title'"
           class="chapter-title"
           >{{ chapter.title }}</component
@@ -128,111 +129,175 @@ const tel = (phone) => "tel:" + phone.replaceAll(" ", "");
 
         <template v-else-if="chapter.id === 'lieux'">
           <ul class="places">
-            <li v-for="place in places" :key="place.name">
+            <li v-for="place in places.filter((p) => p.schedule)" :key="place.name">
               <h3>{{ place.name }}</h3>
-              <p>
-                {{ place.description }}
-                <a :href="place.url" target="_blank" rel="noopener"
-                  >Itinéraire<span class="sr-only">
-                    vers {{ place.name }} (Google Maps)</span
-                  ></a
-                >
-              </p>
+              <p>{{ place.description }}</p>
+              <ul class="bullets">
+                <li v-for="item in place.schedule" :key="item.time">
+                  <strong>{{ item.time }}</strong> : {{ item.text }}
+                </li>
+                <li>
+                  <a :href="place.url" target="_blank" rel="noopener"
+                    >Voir l’itinéraire sur Google Maps<span class="sr-only">
+                      vers {{ place.name }}</span
+                    ></a
+                  >
+                </li>
+              </ul>
             </li>
           </ul>
           <div class="map-stage" :class="{ 'is-static': isArtifact }"><VenueMap :places="places" /></div>
         </template>
 
-        <ol v-else-if="chapter.id === 'programme'" class="schedule">
-          <li v-for="event in wedding.programme" :key="event.time">
-            <span class="schedule-time">{{ event.time }}</span>
-            <div>
-              <h3>{{ event.title }}</h3>
-              <p v-if="event.description">{{ event.description }}</p>
-            </div>
-          </li>
-        </ol>
+        <template v-else-if="chapter.id === 'programme'">
+          <ol class="schedule">
+            <li v-for="event in wedding.programme" :key="event.time">
+              <span class="schedule-time">{{ event.time }}</span>
+              <div>
+                <h3>{{ event.title }}</h3>
+                <p v-if="event.description">{{ event.description }}</p>
+              </div>
+            </li>
+          </ol>
+          <p class="brunch">{{ wedding.brunch }}</p>
+        </template>
 
         <template v-else-if="chapter.id === 'voyage'">
-          <h3>En train</h3>
-          <p>
-            La gare du Noirmont est à quelques minutes à pied de l’église. Vous
-            trouverez tous les horaires sur
-            <a href="https://www.cff.ch" target="_blank" rel="noopener">cff.ch</a>.
-          </p>
-          <p>
-            Pour rejoindre le vin d’honneur, prenez le train de 14 h 29 ou de
-            15 h 29 jusqu’à Saignelégier. Et pour rentrer après la fête, des bus
-            de nuit vous ramènent aux Emibois et au Noirmont à 0 h 40, 2 h et
-            2 h 45.
-          </p>
+          <h3>Où dormir ?</h3>
+          <h4>Colonie</h4>
+          <ul class="bullets">
+            <li>
+              Nous avons loué une
+              <a :href="places[2].url" target="_blank" rel="noopener"
+                >colonie de vacances aux Emibois</a
+              >, avec des lits en dortoir. Les places sont limitées : si cela
+              vous tente, faites-nous signe rapidement !
+            </li>
+            <li>
+              Personne de contact : {{ dormContact.name }} ({{
+                dormContact.role
+              }}),
+              <a :href="tel(dormContact.phone)">{{ dormContact.phone }}</a
+              >,
+              <a :href="'mailto:' + dormContact.email">{{
+                dormContact.email
+              }}</a>
+            </li>
+          </ul>
+          <h4>Hôtels</h4>
+          <ul class="bullets">
+            <li>
+              <a :href="clUrl" target="_blank" rel="noopener"
+                >Centre de Loisirs (CL)</a
+              >
+              : à 5 minutes à pied du lieu de réception.
+            </li>
+            <li>
+              <a :href="soleilUrl" target="_blank" rel="noopener"
+                >Hôtel du Soleil</a
+              >
+              : à 2 minutes à pied du lieu de réception.
+            </li>
+            <li>
+              <a :href="accommodationUrl" target="_blank" rel="noopener"
+                >Autres hébergements dans la région</a
+              >
+              proposés par Jura Tourisme.
+            </li>
+          </ul>
 
-          <h3>En voiture</h3>
-          <p>
-            Le Noirmont se trouve à environ 25 minutes de La Chaux-de-Fonds et à
-            40 minutes de Delémont. De l’église, il faut ensuite 10 minutes pour
-            rejoindre la halle du Marché-Concours.
-          </p>
-          <p>
-            Au Noirmont, vous pouvez vous garer autour de l’église ou devant la
-            <a :href="parkingUrl" target="_blank" rel="noopener"
-              >halle polyvalente</a
-            >. À Saignelégier, il y a de la place tout autour de la halle.
-          </p>
-
-          <h3>Où dormir</h3>
-          <p>
-            Envie de prolonger la fête tous ensemble ? Nous louons une
-            <a :href="places[2].url" target="_blank" rel="noopener"
-              >colonie de vacances aux Emibois</a
-            >, avec des lits en dortoir. Les places sont limitées : si cela vous
-            tente, faites-nous signe rapidement ! Nous ajouterons bientôt ici le
-            numéro de la personne qui s’en occupe.
-          </p>
-          <p>
-            Vous préférez l’hôtel ? À Saignelégier, le
-            <a :href="clUrl" target="_blank" rel="noopener"
-              >Centre de Loisirs (CL)</a
-            >
-            et l’<a :href="soleilUrl" target="_blank" rel="noopener"
-              >Hôtel du Soleil</a
-            >
-            sont à 2 minutes à pied de la salle. Jura Tourisme propose aussi
-            <a :href="accommodationUrl" target="_blank" rel="noopener"
-              >d’autres logements dans la région</a
-            >.
-          </p>
+          <h3>Comment venir ?</h3>
+          <h4>En train</h4>
+          <ul class="bullets">
+            <li>
+              La gare du Noirmont se trouve à 10 minutes à pied de l’église.
+            </li>
+            <li>
+              La gare de Saignelégier se trouve à 10 minutes à pied du lieu de
+              la réception.
+            </li>
+            <li>
+              Horaires et billets sur le
+              <a href="https://www.sbb.ch/fr" target="_blank" rel="noopener"
+                >portail en ligne des CFF</a
+              >.
+            </li>
+          </ul>
+          <h4>En voiture</h4>
+          <ul class="bullets">
+            <li>
+              Environ 10 minutes entre le lieu de la cérémonie à l’<a
+                :href="places[0].url"
+                target="_blank"
+                rel="noopener"
+                >Église Saint-Hubert du Noirmont</a
+              >
+              et le lieu de la réception à la
+              <a :href="places[1].url" target="_blank" rel="noopener"
+                >Halle du Marché-Concours</a
+              >
+              à Saignelégier.
+            </li>
+            <li>
+              Où se garer :
+              <ul class="bullets">
+                <li>
+                  Au Noirmont, autour de l’église ou devant la
+                  <a :href="parkingUrl" target="_blank" rel="noopener"
+                    >halle polyvalente</a
+                  >.
+                </li>
+                <li>
+                  À Saignelégier, des places de parc sont disponibles tout
+                  autour de la Halle.
+                </li>
+              </ul>
+            </li>
+          </ul>
         </template>
 
         <template v-else>
+          <h3>Pour le jour J</h3>
+          <p>
+            Envie de proposer une animation, de participer au concert de l’apéro
+            ou de concocter une petite surprise ? Toutes les idées sont les
+            bienvenues !
+          </p>
+          <p>
+            Guy et Benoît seront vos interlocuteurs pour accueillir vos
+            propositions et coordonner les différentes interventions. N’hésitez
+            pas à leur faire signe !
+          </p>
+          <ul class="helpers">
+            <li v-for="helper in helpers" :key="helper.name">
+              <span
+                ><strong>{{ helper.name }}</strong> ({{ helper.role }})</span
+              >
+              <a v-if="helper.phone" :href="tel(helper.phone)">{{
+                helper.phone
+              }}</a>
+              <a v-if="helper.email" :href="'mailto:' + helper.email">{{
+                helper.email
+              }}</a>
+              <span v-if="!helper.phone && !helper.email"
+                >Coordonnées à venir</span
+              >
+            </li>
+          </ul>
           <h3>Cadeau de mariage</h3>
           <p>
-            Votre présence est déjà un beau cadeau ! Nous n’avons pas de liste
-            de mariage, mais si vous souhaitez nous offrir quelque chose, un
-            petit coup de pouce financier nous fera très plaisir.
+            Le plus beau cadeau, c’est de vous avoir à nos côtés pour cette
+            journée !
+          </p>
+          <p>
+            Nous n’avons pas de liste de mariage, mais si vous souhaitez nous
+            faire un cadeau, une petite participation à nos futurs projets nous
+            fera très plaisir.
           </p>
           <h3>Nous écrire</h3>
           <p>
             <a :href="'mailto:' + couple.email">{{ couple.email }}</a
             ><br />{{ couple.address }}
-          </p>
-          <h3>Pour le jour J</h3>
-          <template v-if="helpers.length">
-          <p>
-            Une question, ou l’envie de préparer une animation ? Ces personnes
-            se feront un plaisir de vous répondre.
-          </p>
-          <ul class="helpers">
-            <li v-for="helper in helpers" :key="helper.name">
-              <strong>{{ helper.name }}</strong>
-              <a :href="tel(helper.phone)">{{ helper.phone }}</a>
-              <a :href="'mailto:' + helper.email">{{ helper.email }}</a>
-            </li>
-          </ul>
-          </template>
-          <p v-else>
-            Une question, ou l’envie de préparer une animation ? Nous ajouterons
-            bientôt ici les coordonnées de nos deux personnes de contact.
           </p>
         </template>
       </div>

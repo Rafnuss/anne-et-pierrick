@@ -24,7 +24,3 @@ npm run dev
 ## Mise en ligne
 
 Chaque push sur `main` construit le site et le déploie sur GitHub Pages (`.github/workflows/pages.yml`).
-
-## À vérifier
-
-Les horaires de train et de bus du 6 mars 2027 ont été consultés le 24 décembre 2026. Les recontrôler fin février.
